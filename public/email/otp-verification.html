@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  Template Email Verifikasi Akses Panel Admin — Shansus Dzar Indonesia
+  ========================================================================
+  Konfigurasi EmailJS (diatur melalui variabel environment .env):
+  - Service ID  : EMAILJS_SERVICE_ID / VITE_EMAILJS_SERVICE_ID
+  - Template ID : EMAILJS_TEMPLATE_ID / VITE_EMAILJS_TEMPLATE_ID
+  - Public Key  : EMAILJS_PUBLIC_KEY / VITE_EMAILJS_PUBLIC_KEY
+  - Private Key : EMAILJS_PRIVATE_KEY (khusus server proxy /api/email/send-otp)
+
+  Variabel EmailJS yang didukung di template ini:
+  - {{to_name}}       : Nama lengkap akun pengelola
+  - {{to_email}}      : Email tujuan penerima tautan verifikasi
+  - {{otp_code}}      : Kode OTP 4 digit numerik
+  - {{verify_url}}    : https://admin.shansusdzar.com/auth?token=xxxxxxxxxxxx
+  - {{login_url}}     : Alias untuk {{verify_url}}
+  - {{expires_in}}    : Durasi masa berlaku (3 menit)
+  - {{valid_until}}   : Jam berakhirnya OTP & tautan verifikasi (mis. 14:03)
+  - {{purpose_label}} : Keterangan tujuan verifikasi
+  - {{brand_name}}    : Shansus Dzar Indonesia
+-->
+<html lang="id" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="x-apple-disable-message-reformatting" content="yes" />
+    <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Kode OTP &amp; Verifikasi Akses Panel Admin — {{brand_name}}</title>
+    <style type="text/css">
+      body, table, td, a {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      table, td {
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+      img {
+        -ms-interpolation-mode: bicubic;
+        border: 0;
+        outline: none;
+        text-decoration: none;
+        display: block;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100% !important;
+        background-color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #191816;
+      }
+      @media only screen and (max-width: 600px) {
+        .email-wrap {
+          padding: 24px 16px !important;
+        }
+      }
+    </style>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #ffffff; color: #191816;">
+    <!-- Preheader Transaksional -->
+    <div style="display: none; max-height: 0px; overflow: hidden; mso-hide: all;">
+      Kode OTP {{otp_code}} atau klik verifikasi instan Panel Admin {{brand_name}} ({{to_email}}). Berlaku {{expires_in}} hingga pukul {{valid_until}}.
+      &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+    </div>
+
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="background-color: #ffffff; border-collapse: collapse;">
+      <tr>
+        <td align="left" class="email-wrap" style="padding: 32px 24px;">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; border-collapse: collapse;">
+            <!-- Header Identitas Pengirim -->
+            <tr>
+              <td style="padding-bottom: 18px; border-bottom: 1px solid #e6e4df;">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                  <tr>
+                    <td valign="middle" style="padding-right: 12px;">
+                      <img
+                        src="https://shansusdzar.com/logo-gelap.webp"
+                        alt="Logo {{brand_name}}"
+                        width="32"
+                        height="32"
+                        border="0"
+                        style="width: 32px; height: 32px; object-fit: contain;"
+                      />
+                    </td>
+                    <td valign="middle">
+                      <p style="margin: 0; font-size: 15px; font-weight: 700; color: #191816; line-height: 1.25;">
+                        Shansus Dzar Indonesia
+                      </p>
+                      <p style="margin: 2px 0 0 0; font-size: 12px; font-weight: 400; color: #6b655d; line-height: 1.3;">
+                        Interior Design &amp; Building
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Konten Verifikasi User (4-Digit OTP + Tombol Verifikasi Instan) -->
+            <tr>
+              <td style="padding: 26px 0 24px 0;">
+                <p style="margin: 0 0 14px 0; font-size: 15px; line-height: 1.6; color: #191816;">
+                  Halo <strong>{{to_name}}</strong>,
+                </p>
+                <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.65; color: #3d3934;">
+                  Kami menerima permintaan <strong>{{purpose_label}}</strong> untuk akun <strong>{{to_email}}</strong>. Masukkan kode OTP 4 digit di bawah ini atau klik tombol verifikasi instan:
+                </p>
+
+                <!-- Kotak Kode OTP 4 Digit -->
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin-bottom: 18px;">
+                  <tr>
+                    <td align="center" style="padding: 16px 20px; background-color: #f7f6f3; border: 1px solid #e2dfd8; border-radius: 6px;">
+                      <p style="margin: 0 0 6px 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b655d;">
+                        Kode OTP 4 Digit
+                      </p>
+                      <p style="margin: 0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.35em; padding-left: 0.35em; color: #191816; line-height: 1.2;">
+                        {{otp_code}}
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Tombol Verifikasi Instan Bulletproof -->
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 20px;">
+                  <tr>
+                    <td align="center" bgcolor="#191816" style="border-radius: 6px; background-color: #191816;">
+                      <a
+                        href="{{verify_url}}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="display: inline-block; padding: 12px 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.2; color: #ffffff; background-color: #191816; border: 1px solid #191816; border-radius: 6px; text-decoration: none;"
+                      >
+                        Verifikasi &amp; Masuk Admin
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin: 0 0 14px 0; font-size: 13px; line-height: 1.65; color: #5c564f;">
+                  Demi keamanan, kode OTP dan tautan ini berlaku selama <strong>{{expires_in}}</strong> (hingga pukul {{valid_until}}) dan hanya aktif pada peramban yang sama.
+                </p>
+
+                <p style="margin: 0 0 16px 0; font-size: 12px; line-height: 1.65; color: #7a736a;">
+                  Tautan alternatif:<br />
+                  <a href="{{verify_url}}" target="_blank" rel="noopener noreferrer" style="color: #5c4b3e; text-decoration: underline; word-break: break-all;">{{verify_url}}</a>
+                </p>
+
+                <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6b655d;">
+                  Jangan bagikan kode OTP atau tautan ini kepada siapa pun.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer Identitas Resmi & Kontak -->
+            <tr>
+              <td style="padding-top: 18px; border-top: 1px solid #e6e4df;">
+                <p style="margin: 0 0 4px 0; font-size: 12px; font-weight: 600; color: #191816;">
+                  Shansus Dzar Indonesia
+                </p>
+                <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.55; color: #6b655d;">
+                  Kp. Tegal Jati, RT. 019/RW. 010, Desa Cibogohilir, Kecamatan Plered, Kabupaten Purwakarta, Jawa Barat 41162
+                </p>
+                <p style="margin: 0; font-size: 12px; line-height: 1.55; color: #7a736a;">
+                  Email transaksional resmi dari
+                  <a href="https://shansusdzar.com" style="color: #5c4b3e; text-decoration: underline;">shansusdzar.com</a>
+                  &middot; Bantuan:
+                  <a href="mailto:shansusdzar@gmail.com" style="color: #5c4b3e; text-decoration: underline;">shansusdzar@gmail.com</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

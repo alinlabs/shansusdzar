@@ -1,0 +1,144 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Googlebot-Video
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /auth
+Disallow: /set
+Disallow: /pesanan
+Disallow: /pengaturan
+Disallow: /api/
+
+Sitemap: https://shansusdzar.com/sitemap.xml
