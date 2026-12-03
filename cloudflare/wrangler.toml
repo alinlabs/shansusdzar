@@ -1,0 +1,30 @@
+name = "app"
+main = "worker.js"
+compatibility_date = "2026-11-22"
+workers_dev = true
+
+[[d1_databases]]
+binding = "data-shansusdzar"
+database_name = "data-shansusdzar"
+database_id = "aab8b61d-c080-45f4-bc57-ec1b984559b1"
+preview_database_id = "aab8b61d-c080-45f4-bc57-ec1b984559b1"
+
+[vars]
+ALLOWED_ORIGINS = "https://shansusdzar.com,https://www.shansusdzar.com,https://admin.shansusdzar.com,https://login.shansusdzar.com,https://shansusdzar.vercel.app,https://app.shansusdzar.workers.dev"
+
+# ImageKit.io (CDN Upload Gambar — opsional, isi di [vars] atau Cloudflare Dashboard -> Variables and Secrets)
+# Worker otomatis membaca baik versi standar (IMAGEKIT_*) maupun versi VITE_IMAGEKIT_* dan mengirimnya via /api/cdn/imagekit-auth.
+# IMAGEKIT_FOLDER = "shansusdzar"
+# IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/<id_anda>"
+# IMAGEKIT_PUBLIC_KEY = "public_..."
+
+# EmailJS (OTP & Verifikasi Admin — opsional, isi di [vars] atau Cloudflare Dashboard -> Variables and Secrets)
+# Worker otomatis membaca baik versi standar (EMAILJS_*) maupun versi VITE_EMAILJS_*.
+# EMAILJS_SERVICE_ID = "service_..."
+# EMAILJS_TEMPLATE_ID = "template_..."
+# EMAILJS_PUBLIC_KEY = "..."
+
+# Rahasia wajib & opsional disetel langsung di Cloudflare Dashboard (Type: Secret) atau via CLI:
+# npx wrangler secret put AUTH_SECRET
+# npx wrangler secret put IMAGEKIT_PRIVATE_KEY
+# npx wrangler secret put EMAILJS_PRIVATE_KEY
